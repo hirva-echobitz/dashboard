@@ -1,0 +1,9 @@
+free -t | awk 'FNR == 2 {printf("%.2f%%\n"), $3/$2*100}'
+
+for i in {1..50}; do
+  curl -s http://localhost:5000/work > /dev/null
+done
+
+for i in {1..30}; do
+  curl -s http://localhost:5000/error > /dev/null
+done
